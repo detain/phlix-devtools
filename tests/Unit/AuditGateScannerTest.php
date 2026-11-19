@@ -299,6 +299,29 @@ final class AuditGateScannerTest extends TestCase
         $this->assertSame(1, preg_match('/runProcess\s*\([^;]*AUDIT_ARGUMENTS/', $body));
     }
 
+    public function testFunctionBodyIgnoresUnpairedBraceInsideStringLiteral(): void
+    {
+        // Token-level counting law (trakt design point): a `{` that lives
+        // inside a string literal is not code — it must not skew the
+        // slice. A character-level walker would depth-miscount here and
+        // throw "unbalanced braces"; the scalpel returns the body intact.
+        $source = "<?php\n"
+            . "function target(): string\n"
+            . "{\n"
+            . "    \$brace = '{';\n"
+            . "    return \$brace;\n"
+            . "}\n"
+            . "function neighbour(): int\n"
+            . "{\n"
+            . "    return 1;\n"
+            . "}\n";
+
+        $body = AuditGateScanner::functionBody($source, 'target');
+
+        $this->assertStringContainsString("return \$brace;", $body);
+        $this->assertStringNotContainsString('neighbour', $body);
+    }
+
     public function testFunctionBodyThrowsForMissingFunction(): void
     {
         $this->expectException(RuntimeException::class);

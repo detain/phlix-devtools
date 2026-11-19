@@ -69,8 +69,14 @@ $verdict = AuditGateScanner::evaluate($payload, $corpus, 28, 24);
 
 Consumers pin **tags** (`github:detain/phlix-devtools#v0.x.y` / packagist),
 never `dev-master` — the estate law that keeps a guard library's behavior
-frozen per repository until a deliberate re-pin. Until a tag exists this
-package is LOCAL ONLY material.
+frozen per repository until a deliberate re-pin. As of 2026-11-19 the
+repository's `master` is published on GitHub but **no tag exists yet**:
+until the first tag, nothing in the estate may require this package (the
+rewire wave is gated on it). `master` is expected to move — pinning it
+would be the `dev-master` drift this law exists to prevent. Before the
+first tag: this package should carry its own `scripts/security-audit-check.php`
+gate + measured floors (S246 lineage — it ships a committed lock whose
+require-dev is the php_codesniffer family).
 
 ## Gates
 

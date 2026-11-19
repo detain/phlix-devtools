@@ -240,6 +240,27 @@ final class UnusedImportScannerTest extends TestCase
         $this->assertSame(['lib/mod.php:4  use Ghost\Klass;'], $result['rows']);
     }
 
+    public function testScanTreeTreatsOnlyDirectoriesAsRoots(): void
+    {
+        // Documented boundary (Minor-1 cure): scanTree walks DIRECTORIES.
+        // A loose file passed as a "root" is skipped, and top-level .php
+        // files are never picked up by the directory walk — consumers'
+        // guard tests keep their own local root-glob arm for those.
+        // This pin exists so the split stays honest at adoption time.
+        $dir       = $this->makeTempDir();
+        $looseFile = $dir . '/bin.php';
+
+        file_put_contents(
+            $looseFile,
+            "<?php\nuse Ghost\\Klass;\n"
+        );
+
+        $result = UnusedImportScanner::scanTree([$looseFile], $dir);
+
+        $this->assertSame(0, $result['files']);
+        $this->assertSame([], $result['rows']);
+    }
+
     public function testScannerReportsNothingOnThisPackagesOwnSource(): void
     {
         $root   = dirname(__DIR__, 2);

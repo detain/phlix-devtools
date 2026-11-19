@@ -180,6 +180,17 @@ final class UnusedImportScanner
     /**
      * Parse the name list of a depth-zero import statement.
      *
+     * Display values are the import text WITHOUT the guard row's trailing
+     * semicolon (`use X as Y`, not `use X as Y;`). Row output through
+     * scanSource/unusedImportsInFile is unaffected — rows carry the full
+     * normalised statement — but a consumer pinning parseImportNames()
+     * output directly must re-measure from red.
+     *
+     * A `use` statement unterminated at EOF (invalid PHP) yields no
+     * statement here and so goes unreported — narrower than the guards,
+     * which parse to EOF; fail-safe-quiet is the accepted posture on
+     * malformed source.
+     *
      * @param list<array{0: int|string, 1: string, 2: int}> $norm normalised token list
      * @param int                                           $start index of the T_USE token
      * @param int                                           $end   index of the statement's ';'
@@ -356,8 +367,15 @@ final class UnusedImportScanner
     }
 
     /**
-     * Walk a set of guarded roots (and any loose top-level files) and
-     * return every finding row plus the number of files actually scanned.
+     * Walk a set of guarded roots and return every finding row plus the
+     * number of files actually scanned.
+     *
+     * Roots are expected to be DIRECTORIES: anything else (including a
+     * stray file path) is skipped silently by design — copying the guard
+     * family's `is_dir` gate. Loose repository-top-level .php files are
+     * therefore NOT covered here; every consumer's guard test keeps its
+     * own local root-glob arm (`testTopLevelEstatePhpFilesAreGuarded`)
+     * for them. Do not delete that local arm on adoption.
      *
      * The `files` figure exists so each repository's guard test can pin
      * its OWN floor against it (server: > 1000). The floor is deliberately

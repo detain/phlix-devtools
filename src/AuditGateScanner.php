@@ -439,6 +439,13 @@ final class AuditGateScanner
      * plugin/theme consumers pass their own measured MIN_AUDITED_* — the
      * values stay local per H-06.
      *
+     * Headline/detail wording is verbatim to the trakt S440 family. The
+     * server/hub script variants phrased some sentences differently —
+     * rewiring those repos onto evaluate() will change rendered text and
+     * redden any in-repo pin quoting whole sentences. That is intended
+     * family-unification drift: measure from red at adoption, never
+     * pre-edit the local pins to match this file.
+     *
      * @param array<string, mixed> $payload from decodePayload()
      * @param array{runtime: array<string, string>, dev: array<string, string>} $corpus from corpusFromLockJson()
      * @param int|null $minPackages total-corpus floor, or null for none
@@ -615,6 +622,13 @@ final class AuditGateScanner
      * lookalike mentioned inside a docblock must not satisfy the regex —
      * nor may a real call hidden in a comment count as live code.
      *
+     * Brace counting is token-level BY DESIGN (trakt reference law, its
+     * docblock's "braces inside comments or strings cannot shift the
+     * slice"): compound tokens — string literals included — are appended
+     * verbatim and never scanned character-by-character, so an unpaired
+     * brace inside a literal cannot skew the slice. Scalar `{`/`}`
+     * characters are the only depth signal.
+     *
      * @param string $source   full PHP source of the script under guard
      * @param string $function plain function name, no sigil
      *
@@ -663,38 +677,39 @@ final class AuditGateScanner
         for ($i = $signature + 1; $i < $count; $i++) {
             $token = $tokens[$i];
 
-            if (is_array($token) && ($token[0] === T_COMMENT || $token[0] === T_DOC_COMMENT)) {
+            if (is_array($token)) {
+                if ($started && $token[0] !== T_COMMENT && $token[0] !== T_DOC_COMMENT) {
+                    $body .= $token[1];
+                }
+
                 continue;
             }
 
-            $text = is_array($token) ? $token[1] : (string) $token;
+            if ($token === '{') {
+                $depth++;
+                $started = true;
 
-            foreach (str_split($text) as $char) {
-                if ($char === '{') {
-                    $depth++;
-                    $started = true;
-
-                    if ($depth > 1) {
-                        $body .= $char;
-                    }
-
-                    continue;
+                if ($depth > 1) {
+                    $body .= $token;
                 }
 
-                if ($char === '}') {
-                    $depth--;
+                continue;
+            }
 
-                    if ($depth === 0 && $started) {
-                        return trim($body);
-                    }
+            if ($token === '}') {
+                $depth--;
 
-                    $body .= $char;
-                    continue;
+                if ($depth === 0) {
+                    return trim($body);
                 }
 
-                if ($started) {
-                    $body .= $char;
-                }
+                $body .= $token;
+
+                continue;
+            }
+
+            if ($started) {
+                $body .= $token;
             }
         }
 

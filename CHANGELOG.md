@@ -4,6 +4,29 @@ All notable changes to `detain/phlix-devtools` are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Fixed
+
+- `AuditGateScanner::functionBody()` now counts braces at TOKEN level,
+  matching the trakt reference design point ("braces inside comments or
+  strings cannot shift the slice"): an unpaired brace inside a string
+  literal previously skewed the depth walk and could mis-slice or throw.
+  All 88 bodies over the estate `security-audit-check.php` corpus render
+  unchanged; a synthetic unpaired-literal regression test pins the fix.
+- `UnusedImportScanner::scanTree()` docblock no longer over-promises
+  loose top-level coverage — roots are directories only, and consumers'
+  guard tests must keep their local root-glob arm. Behavior unchanged;
+  pinned by a new test.
+
+### Changed
+
+- README "Versioning": truth-cure — `master` is published on GitHub
+  while no tag exists, so the old "LOCAL ONLY" sentence contradicted
+  reality; the tag-pinning law and the pre-tag audit-gate + floors duty
+  are now stated explicitly. (Whether the remote stays is an owner
+  decision; no remote was touched by this pass.)
+
 ## 0.1.0-scaffold — 2026-11-19
 
 ### Added
