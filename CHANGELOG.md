@@ -1,0 +1,47 @@
+# Changelog
+
+All notable changes to `detain/phlix-devtools` are documented here.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## 0.1.0-scaffold — 2026-11-19
+
+### Added
+
+- `Phlix\Devtools\UnusedImportScanner` — depth-zero `use`-import walk
+  extracted per dupe-scan finding H-06 from the estate `UnusedImportGuardTest`
+  family (phlix-server / phlix-hub). Conservative R5 rule (docblock-only
+  references count as used) and the S345 fail-fast on empty trees
+  ("scanner wired to a tree with no .php files") are ported with the
+  algorithm; guarded roots and file-count floors stay per-repo.
+- `Phlix\Devtools\StaticAnalysisScopeScanner` — comment-stripped YAML
+  walkers (`stripYamlComments`, `jobSlice`, `runLines`, `stepRunBodies`) and
+  phpstan/psalm XML scope readers (`xmlBlock`, `xmlDirectoryNames`,
+  `xmlFileNames`) extracted from `StaticAnalysisScopeTest` and the S440
+  `SecurityAuditCheckTest` workflow-pin helpers. Pure data returns; the
+  `count === 1` / equality teeth stay local.
+- `Phlix\Devtools\AuditGateScanner` — the S440 security-audit-check verdict
+  engine (whole-lock scope labels, S246 require-dev-blocks policy, advisory
+  floors as nullable parameters so the floored plugin/theme shape and the
+  floorless server/hub shape share one code path, abandoned/ignored
+  advisory-only arms, cannot-measure throws) plus the token walkers
+  (`functionBody`, `countStringLiteralsEqualTo`) the guard tests use for the
+  H1/H2 spawn-site laws. Family wording is carried verbatim.
+- Unit suite pinning scanner behavior (including a self-scan: this
+  package's own `src/` under its own unused-import walk).
+- `composer.json` (no `version` field per estate law), `phpunit.xml.dist`,
+  `phpstan.neon.dist` (level 9 over `src/`), `phpcs.xml.dist` (PSR-12, no
+  sniff exclusions), `.github/workflows/ci.yml` (structural copy of the
+  estate gate shapes on ubuntu-26.04 with the canonical SHA-pinned
+  `checkout@d23441a4` / `setup-php@4424c9aa`), `LICENSE` (MIT),
+  `README.md` (adoption plan for each consumer guard test).
+
+### Notes
+
+- `PathReposScanner` is deliberately **not** scaffolded: the path-repos
+  guard-test family does not exist in the Phlix estate (zero hits across
+  phlix-server/phlix-hub `scripts/` and `tests/` for
+  `path-repos`/`PathRepos`/`check-path-repos`; the family lives in
+  candy-code). Evidence recorded in README and the H-06 execution report.
+- Scaffold only: no estate repository consumes this package yet, and no
+  other repository's files, scripts, or CI were touched during extraction.

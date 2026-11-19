@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<ruleset name="PhlixDevtools">
+    <description>PSR-12 over src/ and tests/ — the estate posture: no sniff exclusions, tests written to the standard.</description>
+
+    <file>src</file>
+    <file>tests</file>
+
+    <exclude-pattern>vendor/</exclude-pattern>
+
+    <arg name="colors"/>
+    <arg name="basepath" value="."/>
+
+    <rule ref="PSR12"/>
+</ruleset>

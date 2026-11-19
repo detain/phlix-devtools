@@ -1,0 +1,59 @@
+{
+    "name": "detain/phlix-devtools",
+    "description": "Scanner core for the Phlix estate's CI guard-test family: the unused-import walker, the workflow/config scope walkers, and the composer-audit gate engine extracted per dupe-scan finding H-06. Dev-only require-dev library — scanner algorithms live here; the per-repo floor PINS stay in each repository's own guard tests.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "static-analysis",
+        "ci-guard",
+        "security-audit",
+        "unused-imports",
+        "phpunit"
+    ],
+    "require": {
+        "php": "^8.3"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5",
+        "phpstan/phpstan": "^2.3",
+        "squizlabs/php_codesniffer": "^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Phlix\\Devtools\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Phlix\\Devtools\\Tests\\": "tests/"
+        }
+    },
+    "archive": {
+        "exclude": [
+            "/tests",
+            "/.github",
+            "/.gitignore",
+            "/.editorconfig",
+            "/composer.lock",
+            "/CHANGELOG.md",
+            "/phpunit.xml.dist",
+            "/phpstan.neon.dist",
+            "/phpcs.xml.dist"
+        ]
+    },
+    "minimum-stability": "stable",
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "stan": "phpstan analyse --no-progress",
+        "cs": "phpcs"
+    },
+    "scripts-descriptions": {
+        "test": "Run the unit suite (pure logic over synthetic sources; no repository reads).",
+        "stan": "PHPStan level 9 over src/ — the estate production-gate posture.",
+        "cs": "PHPCS PSR-12 over src/ and tests/."
+    }
+}
