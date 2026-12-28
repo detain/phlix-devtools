@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Changed
+
+- CI: the phpunit matrix now covers PHP 8.5 alongside 8.3 and 8.4
+  (PHP 8.5 compatibility wave, owner item 2026-12-27). No manifest or
+  code change was needed: `composer.json` already requires `php ^8.3`
+  with no platform pin, the lock's packages all admit 8.5, and the
+  suite (54 tests / 106 assertions), PHPStan level 9 and PHPCS were
+  verified green on 8.3.38 and 8.5.14.
+
 ### Fixed
 
 - `AuditGateScanner::functionBody()` now counts braces at TOKEN level,
