@@ -1,3 +1,10 @@
 vendor/
 .phpunit.cache/
 .phpunit.result.cache
+
+# Gate logs — the .px-gate-logs/ workspace mirror keeps its .log files out of
+# git (family convention, cf. phlix-plugin-phantom-mint-theme .gitignore:29-33
+# and phlix-plugin-spectral-dusk-theme .gitignore:34); only
+# .px-gate-logs/README.md is tracked, so the tree stays clean while the
+# review panel can read the gate output inside its workspace-confined grant.
+*.log

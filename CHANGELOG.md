@@ -13,7 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   code change was needed: `composer.json` already requires `php ^8.3`
   with no platform pin, the lock's packages all admit 8.5, and the
   suite (54 tests / 106 assertions), PHPStan level 9 and PHPCS were
-  verified green on 8.3.38 and 8.5.14.
+  verified green on 8.3.38 and 8.5.14. Gate evidence: the wave run's logs
+  are at `/tmp/px-85-phlix-devtools/{tests83,tests85,stan83,stan85,cs83,cs85}.log`
+  (tip `6f1fc55`, 2026-12-27 20:09), mirrored — with an independent cure
+  re-run — into the workspace at `.px-gate-logs/` (untracked `*.log` by
+  family convention; see its README for provenance).
 
 ### Fixed
 
